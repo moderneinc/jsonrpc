@@ -37,7 +37,7 @@ public interface MessageFormatter {
      *                    result decoded on arrival converts to that type without being read again.
      */
     default JsonRpcMessage deserialize(byte[] content, int offset, int length,
-                                       Function<Object, @Nullable Type> resultTypes) throws IOException {
+            Function<Object, @Nullable Type> resultTypes) throws IOException {
         return deserialize(content, offset, length);
     }
 

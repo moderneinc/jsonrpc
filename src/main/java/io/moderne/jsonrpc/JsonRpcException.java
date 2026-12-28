@@ -29,7 +29,7 @@ public class JsonRpcException extends Throwable {
     private static String formatMessage(JsonRpcError error) {
         StringBuilder sb = new StringBuilder();
         sb.append("{code=").append(error.getError().getCode())
-          .append(", message='").append(error.getError().getMessage()).append("'}");
+                .append(", message='").append(error.getError().getMessage()).append("'}");
         if (error.getError().getData() != null) {
             sb.append("\nRemote traceback:\n").append(error.getError().getData());
         }

@@ -107,30 +107,30 @@ public class JsonRpcTest {
     @Test
     void rpcThrowsException() {
         assertThatThrownBy(() -> jsonRpc
-                .rpc("hello", new JsonRpcMethod<Person>() {
-                    @Override
-                    protected Object handle(Person params) {
-                        throw new IllegalStateException("Boom");
-                    }
-                })
-                .bind()
-                .send(JsonRpcRequest.newRequest("hello", new Person("Jon")))
-                .get(5, TimeUnit.SECONDS)
+                        .rpc("hello", new JsonRpcMethod<Person>() {
+                            @Override
+                            protected Object handle(Person params) {
+                                throw new IllegalStateException("Boom");
+                            }
+                        })
+                        .bind()
+                        .send(JsonRpcRequest.newRequest("hello", new Person("Jon")))
+                        .get(5, TimeUnit.SECONDS)
         ).hasCauseInstanceOf(JsonRpcException.class);
     }
 
     @Test
     void rpcThrowsError() {
         assertThatThrownBy(() -> jsonRpc
-                .rpc("hello", new JsonRpcMethod<Person>() {
-                    @Override
-                    protected Object handle(Person params) {
-                        throw new StackOverflowError("Boom");
-                    }
-                })
-                .bind()
-                .send(JsonRpcRequest.newRequest("hello", new Person("Jon")))
-                .get(5, TimeUnit.SECONDS)
+                        .rpc("hello", new JsonRpcMethod<Person>() {
+                            @Override
+                            protected Object handle(Person params) {
+                                throw new StackOverflowError("Boom");
+                            }
+                        })
+                        .bind()
+                        .send(JsonRpcRequest.newRequest("hello", new Person("Jon")))
+                        .get(5, TimeUnit.SECONDS)
         ).hasCauseInstanceOf(JsonRpcException.class);
     }
 
@@ -235,10 +235,10 @@ public class JsonRpcTest {
     @Test
     void positionalRequestMismatchedToNamedParameterMethod() {
         assertThatThrownBy(() -> jsonRpc
-                .rpc("hello", new HelloController())
-                .bind()
-                .send(JsonRpcRequest.newRequest("hello", List.of("Jon")))
-                .get(5, TimeUnit.SECONDS)
+                        .rpc("hello", new HelloController())
+                        .bind()
+                        .send(JsonRpcRequest.newRequest("hello", List.of("Jon")))
+                        .get(5, TimeUnit.SECONDS)
         ).hasCauseInstanceOf(JsonRpcException.class);
     }
 

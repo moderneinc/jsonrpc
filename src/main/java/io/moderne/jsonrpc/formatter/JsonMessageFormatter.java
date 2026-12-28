@@ -102,7 +102,7 @@ public class JsonMessageFormatter implements MessageFormatter {
 
     @Override
     public JsonRpcMessage deserialize(byte[] content, int offset, int length,
-                                      Function<Object, @Nullable Type> resultTypes) throws IOException {
+            Function<Object, @Nullable Type> resultTypes) throws IOException {
         // Closing is what returns the parser's buffers to Jackson's recycler.
         try (JsonParser parser = mapper.getFactory().createParser(content, offset, length)) {
             return read(parser, resultTypes);
